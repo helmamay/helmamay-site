@@ -38,6 +38,8 @@
     @media (max-width: 700px) { h1 { font-size: 36px; } .gallery, .fields { grid-template-columns: 1fr; } .customize { margin-top: 60px; } }
     .preview-area .print-sheet[data-orientation="landscape"] { width: min(360px, 100%); aspect-ratio: 5 / 4; }
     .print-finishes .print-finish-example { aspect-ratio: 5 / 4; width: min(60px, 90%); }
+      .customize:has([data-border="0"]:checked) .print-sheet img,
+    .print-finish:has([data-border="0"]) .print-finish-example img { object-fit: cover; }
   </style>
   <link rel="stylesheet" href="social-links.css">
   <link rel="stylesheet" href="print-preview.css?v=borders-1">
@@ -114,6 +116,20 @@ const form = document.getElementById('trade-form');
     });
   </script>
 <script src="customizer.js?v=c6d6ae7cae10" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('trade-form');
+      const note = document.getElementById('print-finish-note');
+      function updateBleedNote() {
+        if (form.querySelector('[data-border="0"]:checked')) {
+          note.textContent = 'Standard print fills the paper edge to edge. Slight cropping may be necessary to match the selected paper size.';
+        }
+      }
+      updateBleedNote();
+      form.addEventListener('change', updateBleedNote);
+      form.addEventListener('reset', () => setTimeout(updateBleedNote, 0));
+    });
+  </script>
   <script src="social-links.js" defer></script>
 </body>
 </html>
