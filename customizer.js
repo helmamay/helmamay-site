@@ -11,8 +11,9 @@
   function updatePreview() {
     if (!form || !sheet) return;
     const aspect = size.selectedOptions[0]?.dataset.sheet;
-    const [width, height] = (aspect || '16 / 20').split('/').map(Number);
-    const smallSheet = width === 8 && height === 10;
+    const dimensions = (aspect || '16 / 20').split('/').map(Number);
+    const [width, height] = sheet.dataset.orientation === 'landscape' ? [Math.max(...dimensions), Math.min(...dimensions)] : dimensions;
+    const smallSheet = Math.min(width, height) === 8 && Math.max(width, height) === 10;
     for (const option of borderOptions) {
       const unavailable = smallSheet && Number(option.dataset.border) > 1;
       if (unavailable && option.checked && standardPrint) standardPrint.checked = true;
@@ -27,7 +28,7 @@
       const placement = border
         ? 'The image is centered with at least ' + border + (border === 1 ? ' inch' : ' inches') + ' of white paper on each side.'
         : 'Margins can vary to preserve the full image.';
-      const sizeNote = aspect ? 'The selected size is the full sheet.' : 'Custom size preview shown on a 16 × 20-inch sheet for reference.';
+      const sizeNote = aspect ? 'The selected size is the full sheet.' : 'Custom size preview shown on a ' + width + ' × ' + height + '-inch sheet for reference.';
       finishNote.textContent = sizeNote + ' ' + placement;
     }
   }
