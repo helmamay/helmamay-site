@@ -35,7 +35,9 @@
     button:hover { background: #4c443b; }
     #form-status { min-height: 24px; line-height: 1.5; }
     @media (max-width: 700px) { h1 { font-size: 36px; } .gallery, .controls, .quote { grid-template-columns: 1fr; } }
-  </style>
+      .customize:has([data-border="0"]:checked) .print-sheet img,
+    .print-finish:has([data-border="0"]) .print-finish-example img { object-fit: cover; }
+</style>
   <link rel="stylesheet" href="social-links.css">
   <link rel="stylesheet" href="print-preview.css?v=borders-1">
 </head>
@@ -111,6 +113,19 @@ const form = document.getElementById('quote-form');
   </script>
 <script src="customizer.js?v=c6d6ae7cae10" defer></script>
   <script src="social-links.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const section = document.querySelector('.customize');
+  const note = document.querySelector('#print-finish-note');
+  if (!section || !note) return;
+  const update = () => {
+    if (section.querySelector('[data-border="0"]:checked')) note.textContent = 'Standard print fills the paper edge to edge. Slight cropping may be necessary to match the selected paper size.';
+  };
+  section.addEventListener('change', update);
+  section.addEventListener('reset', () => setTimeout(update, 0));
+  update();
+});
+</script>
 </body>
 </html>
 
