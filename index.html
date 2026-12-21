@@ -206,7 +206,14 @@ margin: 45px auto 0;
       nav { gap:18px; }
       .ornamental-divider { padding:0 18px; }
     }
-  </style>
+  nav{flex-wrap:wrap;justify-content:center}
+#tierra-y-luz{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:6%;max-width:1160px;margin:72px auto;padding:54px 0;border-block:1px solid var(--line)}
+#tierra-y-luz img{display:block;width:100%;height:auto}
+#tierra-y-luz h2{font-size:clamp(36px,4vw,56px)}
+#tierra-y-luz p{line-height:1.7;max-width:42ch}
+#tierra-y-luz small{display:block;letter-spacing:2px;font-size:11px;margin-bottom:18px}
+@media(max-width:740px){#tierra-y-luz{grid-template-columns:1fr;gap:28px;padding:32px 0;margin:38px auto}nav{gap:16px}}
+</style>
   <link rel="stylesheet" href="social-links.css">
 </head>
 <body>
@@ -218,6 +225,7 @@ margin: 45px auto 0;
 </a>
     <nav aria-label="Main navigation">
       <a href="#artwork">ARTWORK</a>
+      <a href="#tierra-y-luz">WATERCOLORS</a>
       <a href="#about">ABOUT</a>
       <a href="#shop">FOR DESIGNERS</a>
     </nav>
@@ -505,6 +513,14 @@ margin: 45px auto 0;
     </section>
 
    
+<section id="tierra-y-luz" aria-labelledby="watercolor-title">
+  <a href="sol-de-la-tierra.html"><img src="tierra-lounge.webp" width="1080" height="1080" loading="lazy" alt="Sol de la Tierra above olive velvet chairs in a walnut-paneled lounge"></a>
+  <div><small>WATERCOLOR COLLECTION</small>
+  <h2 id="watercolor-title">Tierra y Luz</h2>
+  <p>In this series of geometric watercolors, washes of pigment flow across the paper and pool along straight edges. Where the colors meet, hints of landscapes emerge.</p>
+  <p><em>Sol de la Tierra</em> opens the collection with bands of emerald and violet beneath a column of sunlight yellow.</p>
+  <a class="shop-link" href="sol-de-la-tierra.html">VIEW SOL DE LA TIERRA →</a></div>
+</section>
 <section id="about" class="about">
   <h2>About the Studio</h2>
   <img class="about-portrait" src="Portrait.png" alt="Portrait of the artist behind Helmamay Studios" width="1086" height="1448" loading="lazy" decoding="async">
