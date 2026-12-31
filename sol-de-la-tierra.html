@@ -15,7 +15,7 @@
     .back { display: inline-block; margin-top: 20px; color: #292724; text-decoration: none; border-bottom: 1px solid #292724; padding-bottom: 4px; }
     main { max-width: 1100px; margin: auto; padding: 20px 24px 80px; }
     .original { display: block; max-width: 680px; max-height: 600px; width: 100%; height: auto; margin: 0 auto 65px; object-fit: contain; }
-    .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 35px; }
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 35px; }
     figure { margin: 0; }
     figure img { display: block; width: 100%; height: auto; }
     .customize { margin: 90px auto 0; max-width: 860px; padding-top: 30px; border-top: 1px solid #dcd5ca; }
@@ -40,12 +40,7 @@
     .print-finishes .print-finish-example { aspect-ratio: 5 / 4; width: min(60px, 90%); }
       .customize:has([data-border="0"]:checked) .print-sheet img,
     .print-finish:has([data-border="0"]) .print-finish-example img { object-fit: cover; }
-  @media(min-width:701px){
-.gallery{grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
-.gallery figure{grid-column:span 2}
-.gallery .wide{grid-column:1/-1}
-.gallery .pair{grid-column:span 3}
-}
+  
 main img.original { margin-bottom: 16px; }
 .artwork-description { max-width: 54ch; margin: 0 auto 48px; padding: 0 12px; font: italic 17px/1.55 Georgia, serif; text-align: center; text-wrap: balance; }
 </style>
@@ -63,17 +58,11 @@ main img.original { margin-bottom: 16px; }
     <p class="artwork-description">A column of sunlit yellow crosses bands of emerald and violet, suggesting a landscape seen through rain.</p>
     <div class="gallery">
       <figure><img src="tierra-lounge.webp" alt="Sol de la Tierra in a hotel lounge" loading="lazy"></figure>
-      <figure><img src="tierra-living.webp" alt="Sol de la Tierra in a midcentury living room" loading="lazy"></figure>
       <figure><img src="tierra-dining.webp" alt="Sol de la Tierra in a coastal dining room" loading="lazy"></figure>
-      <figure class="portrait"><img src="tierra-room-1.webp" width="1440" height="1800" loading="lazy" alt="Sol de la Tierra beside a cream sofa and a leafy branch"></figure>
-      <figure class="portrait"><img src="tierra-room-2.webp" width="1440" height="1800" loading="lazy" alt="Sol de la Tierra above a round table with sage green chairs"></figure>
-      <figure class="portrait"><img src="tierra-room-4.webp" width="1440" height="1800" loading="lazy" alt="Sol de la Tierra above a dark dining table with yellow flowers"></figure>
-      <figure class="wide"><img src="tierra-room-3.webp" width="1800" height="1125" loading="lazy" alt="Sol de la Tierra above an emerald banquette in a restaurant"></figure>
-      <figure class="pair"><img src="tierra-room-5.webp" width="1440" height="1800" loading="lazy" alt="Sol de la Tierra above a bed under a timber ceiling"></figure>
-      <figure class="pair"><img src="tierra-room-6.webp" width="1440" height="1800" loading="lazy" alt="Sol de la Tierra above a pale wood table with white flowers"></figure>
-      <figure class="wide"><img src="tierra-room-8.webp" width="1800" height="1125" loading="lazy" alt="Sol de la Tierra above a walnut sideboard in a garden lounge"></figure>
-      <figure class="pair"><img src="tierra-room-7.webp" width="1440" height="1800" loading="lazy" alt="Sol de la Tierra above a record player beside a green armchair"></figure>
-      <figure class="pair"><img src="tierra-room-9.webp" width="1440" height="1800" loading="lazy" alt="Sol de la Tierra above a low wooden bench"></figure>
+      <figure><img src="tierra-room-5.webp" width="1440" height="1800" loading="lazy" alt="Sol de la Tierra above a bed under a timber ceiling"></figure>
+      <figure><img src="tierra-room-7.webp" width="1440" height="1800" loading="lazy" alt="Sol de la Tierra above a record player beside a green armchair"></figure>
+      <figure><img src="tierra-room-3.webp" width="1800" height="1125" loading="lazy" alt="Sol de la Tierra above an emerald banquette in a restaurant"></figure>
+      <figure><img src="tierra-room-8.webp" width="1800" height="1125" loading="lazy" alt="Sol de la Tierra above a walnut sideboard in a garden lounge"></figure>
     </div>
     <section class="customize" aria-labelledby="customize-heading">
       <h2 id="customize-heading">Choose Your Print Size</h2>
