@@ -1,64 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.helmamay.com/</loc>
-  </url>
-  <url>
-    <loc>https://www.helmamay.com/calyce.html</loc>
-  </url>
-  <url>
-    <loc>https://www.helmamay.com/cerci.html</loc>
-  </url>
-  <url>
-    <loc>https://www.helmamay.com/convergence.html</loc>
-  </url>
-  <url>
-    <loc>https://www.helmamay.com/entanglement.html</loc>
-  </url>
-  <url>
-    <loc>https://www.helmamay.com/fortuna.html</loc>
-  </url>
-  <url>
-    <loc>https://www.helmamay.com/gaia.html</loc>
-  </url>
-  <url>
-    <loc>https://www.helmamay.com/inner-orbit.html</loc>
-  </url>
-  <url>
-    <loc>https://www.helmamay.com/interplay.html</loc>
-  </url>
-  <url>
-    <loc>https://www.helmamay.com/kaleidoscope.html</loc>
-  </url>
-  <url>
-    <loc>https://www.helmamay.com/lemon-lime.html</loc>
-  </url>
-  <url>
-    <loc>https://www.helmamay.com/salus.html</loc>
-  </url>
-  <url>
-    <loc>https://www.helmamay.com/selene.html</loc>
-  </url>
-  <url>
-    <loc>https://www.helmamay.com/theia.html</loc>
-  </url>
-  <url><loc>https://www.helmamay.com/charis.html</loc></url>
-  <url><loc>https://www.helmamay.com/eos.html</loc></url>
-  <url><loc>https://www.helmamay.com/enodia.html</loc></url>
-  <url><loc>https://www.helmamay.com/galene.html</loc></url>
+  <url><loc>https://www.helmamay.com/</loc></url>
   <url><loc>https://www.helmamay.com/dia.html</loc></url>
-  <url><loc>https://www.helmamay.com/cyane.html</loc></url>
-  <url>
-    <loc>https://www.helmamay.com/sabina.html</loc>
-  </url>
-  <url><loc>https://www.helmamay.com/asteria.html</loc></url>
-  <url><loc>https://www.helmamay.com/livia.html</loc></url>
-  <url><loc>https://www.helmamay.com/hestia.html</loc></url>
-  <url><loc>https://www.helmamay.com/eudora.html</loc></url>
+  <url><loc>https://www.helmamay.com/theia.html</loc></url>
+  <url><loc>https://www.helmamay.com/salus.html</loc></url>
   <url><loc>https://www.helmamay.com/nestia.html</loc></url>
+  <url><loc>https://www.helmamay.com/hestia.html</loc></url>
   <url><loc>https://www.helmamay.com/pele.html</loc></url>
-  <url><loc>https://www.helmamay.com/vesta.html</loc></url>
-  <url><loc>https://www.helmamay.com/mina.html</loc></url>
-  <url><loc>https://www.helmamay.com/iris.html</loc></url>
+  <url><loc>https://www.helmamay.com/lemon-lime.html</loc></url>
+  <url><loc>https://www.helmamay.com/calyce.html</loc></url>
+  <url><loc>https://www.helmamay.com/entanglement.html</loc></url>
+  <url><loc>https://www.helmamay.com/charis.html</loc></url>
+  <url><loc>https://www.helmamay.com/cerci.html</loc></url>
+  <url><loc>https://www.helmamay.com/eos.html</loc></url>
+  <url><loc>https://www.helmamay.com/livia.html</loc></url>
+  <url><loc>https://www.helmamay.com/selene.html</loc></url>
+  <url><loc>https://www.helmamay.com/sol-de-la-tierra.html</loc></url>
   <url><loc>https://www.helmamay.com/verde-del-sol.html</loc></url>
 </urlset>

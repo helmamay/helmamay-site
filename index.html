@@ -52,9 +52,9 @@
     html { scroll-behavior:smooth; }
     body { margin:0; background:var(--paper); color:var(--ink); font-family:Arial,Helvetica,sans-serif; }
     a { color:inherit; }
-    header { max-width:1500px; margin:auto; padding:36px 28px 30px; display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap; }
+    header { max-width:1500px; margin:auto; padding:22px 28px 16px; display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap; }
     .brand { text-decoration:none; display:inline-flex; flex-direction:column; align-items:center; flex:0 1 auto; }
-    .brand img { display:block; width:clamp(340px,48vw,660px); max-width:100%; height:auto; object-fit:contain; }
+    .brand img { display:block; width:clamp(280px,33vw,460px); max-width:100%; height:auto; object-fit:contain; }
     .signature { font-family:"Brush Script MT","Segoe Script",cursive; font-size:49px; line-height:1; font-weight:400; }
     .studios { font-size:11px; letter-spacing:6px; margin-top:8px; }
     nav { display:flex; gap:28px; }
@@ -88,14 +88,14 @@
     .ornamental-divider span { font-family:Georgia,serif; font-size:30px; line-height:1; font-weight:normal; }
     .intro {
   text-align: center;
-  padding: 55px 15px 45px;
+  padding: 12px 15px 38px;
   border-top: none;
 }
     .trade-intro { max-width:900px; margin:48px auto 0; padding-top:38px; border-top:1px solid var(--line); }
     .trade-intro p { margin:0 auto; max-width:760px; line-height:1.8; font-size:18px; }
     .trade-intro .trade-label { margin-top:22px; color:#77716a; font-size:12px; letter-spacing:2px; }
     .eyebrow { font-size:11px; letter-spacing:3px; text-transform:uppercase; }
-    h1 { font-family:Georgia,serif; font-size:clamp(36px,5vw,64px); font-weight:400; margin:23px 0; }
+    h1 { font-family:Georgia,serif; font-size:clamp(36px,5vw,64px); font-weight:400; margin:14px 0; }
     .intro > p:not(.eyebrow) {
   max-width: 600px;
   margin: 0 auto;
@@ -110,32 +110,22 @@
   font-size: 16px;
 }
     section { scroll-margin-top:35px; }
-    .section-heading { text-align:center; margin:0 0 42px; }
+    .section-heading { text-align:center; margin:0 0 24px; }
     h2 { font-family:Georgia,serif; font-size:36px; font-weight:400; margin:0 0 12px; }
     .section-heading p { font-size:11px; letter-spacing:2px; text-transform:uppercase; }
-    .gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:34px 25px; }
-    .artwork { margin:0; }
-.art-space {
-  background: transparent;
-  border: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 360px;
-  padding: 0;
-}
-    .art-space span { color:#827a70; font-family:Georgia,serif; font-size:17px; font-style:italic; text-align:center; }
-    .art-space img {
-  display: block;
-  max-width: 100%;
-  max-height: 360px;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-}
-    figcaption { padding-top:14px; font-family:Georgia,serif; font-size:18px; }
-    figcaption small { display:block; margin-top:6px; font-family:Arial,sans-serif; font-size:12px; color:#706a62; }
-   
+    .gallery { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:44px 26px; }
+    .artwork { margin:0; grid-column:span 2; }
+    .artwork:nth-child(4), .artwork:nth-child(5) { grid-column:span 3; }
+    .artwork a { display:block; text-decoration:none; color:inherit; }
+    .art-space { aspect-ratio:4/5; display:grid; place-items:center; background:white; }
+    .art-space img { display:block; width:100%; height:100%; min-height:0; min-width:0; object-fit:contain; }
+    .art-space { grid-template: minmax(0,1fr) / minmax(0,1fr); }
+    .artwork:is(:nth-child(4),:nth-child(5)) .art-space { aspect-ratio:1; }
+    .gallery.rooms .art-space { aspect-ratio:1; background:transparent; }
+    .work-title {display:block;text-align:center;font:normal 23px Georgia,serif;padding:14px 0 0}
+    .artwork a:hover .work-title {text-decoration:underline;text-underline-offset:5px}
+    #views button {cursor:pointer;border:0;background:none;color:#675f53;font:12px Arial,sans-serif;text-transform:uppercase;letter-spacing:1.6px;padding:14px 10px;margin:0 5px}
+    #views button[aria-pressed=true] {color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
 .about {
   text-align: left;
   padding: 55px 0 45px;
@@ -195,11 +185,13 @@ margin: 45px auto 0;
     .shop-link { display:inline-block; margin-top:22px; padding:16px 28px; border:1px solid var(--ink); text-decoration:none; font-size:12px; letter-spacing:2px; }
     footer { border-top:1px solid var(--line); text-align:center; padding:30px; font-size:12px; color:#706a62; }
     @media(max-width:750px) {
-      header { justify-content:center; padding-bottom:28px; }
-      .brand img { width:min(88vw,560px); }
+      header { justify-content:center; padding:18px 12px 12px;gap:16px; }
+      .brand img { width:min(68vw,350px); }
       nav { justify-content:center; }
-      .intro { padding:65px 5px; }
+      .intro { padding:4px 0 24px; }
       .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:25px 15px; }
+      .gallery .artwork{grid-column:auto}
+      .gallery:not(.rooms) .artwork .art-space{aspect-ratio:4/5}
     }
     @media(max-width:480px) {
       .gallery { grid-template-columns:1fr; }
@@ -212,7 +204,7 @@ margin: 45px auto 0;
 #tierra-y-luz h2{font-size:clamp(36px,4vw,56px)}
 #tierra-y-luz p{line-height:1.7;max-width:42ch}
 #tierra-y-luz small{display:block;letter-spacing:2px;font-size:11px;margin-bottom:18px}
-@media(max-width:740px){#tierra-y-luz{grid-template-columns:1fr;gap:28px;padding:32px 0;margin:38px auto}nav{gap:16px}}
+@media(max-width:740px){#tierra-y-luz{grid-template-columns:1fr;gap:28px;padding:32px 0;margin:38px auto}nav{gap:12px}nav a{font-size:10px;letter-spacing:1px}main{padding:0 18px}h1{font-size:clamp(26px,7vw,36px)}}
 </style>
   <link rel="stylesheet" href="social-links.css">
 </head>
@@ -240,265 +232,65 @@ margin: 45px auto 0;
   <main id="top">
     <section class="intro">
       <h1>Art That Defines a Space.</h1>
-      <p>Expressive abstract artwork for residential and commercial spaces.</p>
-      <div class="trade-intro"><p>Fine-art prints, thoughtfully tailored in size and presentation for interior design professionals.</p><p class="trade-label">EXCLUSIVELY TO THE TRADE</p></div>
-      <a id="lookbook" class="shop-link" href="https://www.canva.com/design/DAHYlirYIuc/iW5C0BY02nJQszLGej-15Q/view?utm_content=DAHYlirYIuc&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=h7c14be7b65" target="_blank" rel="noopener">VIEW THE LOOKBOOK ↗</a>
+      <p>Hand-drawn abstractions and watercolors, available as fine art prints exclusively to the design trade.</p>
+      
     </section>
 
     <section id="artwork">
       <div class="section-heading">
         <h2>Selected Works</h2>
-        <p>Original Art & Surface Design</p>
+        <div id="views" hidden role="group" aria-label="Gallery view">
+          <button aria-pressed="true" type="button">Artwork</button>
+          <button aria-pressed="false" type="button">In rooms</button>
+        </div>
       </div>
       <div class="gallery">
-<figure class="artwork">
-          <a href="lemon-lime.html">
-         <div class="art-space"><img src="gallery.png" alt="Pomona framed above a console with a green lamp"></div>
-          </a><figcaption>Pomona<small>Original artwork</small></figcaption>
-           
+
+        <figure class="artwork">
+          <a href="dia.html"><div class="art-space"><img src="Dia_Buffer.jpg" alt="Interlocking spirals in mint, ochre and chestnut" data-room="Dia12.png" data-room-alt="Dia artwork shown in an interior setting" fetchpriority="high"></div><span class="work-title">Dia</span></a>
+        </figure>
+        <figure class="artwork">
+          <a href="theia.html"><div class="art-space"><img src="Theia.png" alt="Folded fans of coral, blue and sage on white" data-room="theiagradient.png" data-room-alt="Theia with a custom gradient background, framed in a blue bedroom" fetchpriority="high"></div><span class="work-title">Theia</span></a>
+        </figure>
+        <figure class="artwork">
+          <a href="salus.html"><div class="art-space"><img src="salus.jpg" alt="Angular red and pink forms edged with olive arcs" data-room="salus11.png" data-room-alt="Salus framed above a wooden console in a warm neutral interior" fetchpriority="high"></div><span class="work-title">Salus</span></a>
+        </figure>
+        <figure class="artwork">
+          <a href="nestia.html"><div class="art-space"><img src="Nestia4.png" alt="Radiating orange and crimson discs with sweeping bands" data-room="Nestia5.png" data-room-alt="Nestia artwork shown in an interior setting" loading="lazy"></div><span class="work-title">Nestia</span></a>
+        </figure>
+        <figure class="artwork">
+          <a href="hestia.html"><div class="art-space"><img src="Hestia.jpg" alt="Overlapping burgundy, magenta and ochre shapes" data-room="hestia5.png" data-room-alt="Hestia artwork shown in an interior setting" loading="lazy"></div><span class="work-title">Hestia</span></a>
+        </figure>
+        <figure class="artwork">
+          <a href="pele.html"><div class="art-space"><img src="Pele.jpg" alt="Interlocking rings of plum and moss on cream" data-room="Pele7.png" data-room-alt="Pele artwork shown in an interior setting" loading="lazy"></div><span class="work-title">Pele</span></a>
+        </figure>
+        <figure class="artwork">
+          <a href="lemon-lime.html"><div class="art-space"><img src="lemon%20lime.jpg" alt="Layered lime, turquoise and lavender circles" data-room="gallery.png" data-room-alt="Pomona framed above a console with a green lamp" loading="lazy"></div><span class="work-title">Pomona</span></a>
+        </figure>
+        <figure class="artwork">
+          <a href="calyce.html"><div class="art-space"><img src="Calyce_1.jpg" alt="Blue and green rosettes against yellow" data-room="calyce5.png" data-room-alt="Calyce above a console table" loading="lazy"></div><span class="work-title">Calyce</span></a>
+        </figure>
+        <figure class="artwork">
+          <a href="entanglement.html"><div class="art-space"><img src="a15%20green%20purple.jpg" alt="Sea-green and charcoal curves with violet accents" data-room="Smartist_71452741-8415-4587-A4A5-D611D5EDDB4A.png" data-room-alt="Terra displayed in an interior setting" loading="lazy"></div><span class="work-title">Terra</span></a>
+        </figure>
+        <figure class="artwork">
+          <a href="charis.html"><div class="art-space"><img src="Charis.jpg" alt="Pale pink and olive circles over open aqua spaces" data-room="charis7.png" data-room-alt="Charis artwork in a sunlit sitting area with a wooden chair" loading="lazy"></div><span class="work-title">Charis</span></a>
+        </figure>
+        <figure class="artwork">
+          <a href="cerci.html"><div class="art-space"><img src="cerci.jpg" alt="Crimson and teal loops on a gray ground" data-room="cerci11.png" data-room-alt="Cerci framed beside a sunlit window above wicker baskets" loading="lazy"></div><span class="work-title">Cerci</span></a>
+        </figure>
+        <figure class="artwork">
+          <a href="eos.html"><div class="art-space"><img src="Eos.jpg" alt="Yellow and violet geometric field with a blue border" data-room="Eos7.png" data-room-alt="Eos artwork in an interior setting, view 1" loading="lazy"></div><span class="work-title">Eos</span></a>
+        </figure>
+        <figure class="artwork">
+          <a href="livia.html"><div class="art-space"><img src="Livia.jpg" alt="Pink, yellow and gray facets inside an oval" data-room="livia17.png" data-room-alt="Livia artwork shown in an interior setting" loading="lazy"></div><span class="work-title">Livia</span></a>
+        </figure>
+        <figure class="artwork">
+          <a href="selene.html"><div class="art-space"><img src="Selene.jpg" alt="Black and gray shards with fine blue lines" data-room="Selene3.png" data-room-alt="Selene displayed in an interior setting" loading="lazy"></div><span class="work-title">Selene</span></a>
         </figure>
 
-<figure class="artwork">
-  <div class="art-space">
-    <a href="theia.html" style="display:block; width:100%; height:100%;">
-      <img src="theiagradient.png" alt="Theia with a custom gradient background, framed in a blue bedroom">
-    </a>
-  </div>
-  <figcaption>Theia<small>Original artwork</small></figcaption>
-</figure>
-
-<figure class="artwork">
-  <div class="art-space">
-    <a href="cerci.html" style="display:block; width:100%; height:100%;">
-      <img src="cerci11.png" alt="Cerci framed beside a sunlit window above wicker baskets">
-    </a>
-  </div>
-  <figcaption>Cerci<small>Original artwork</small></figcaption>
-</figure>
-
-<figure class="artwork">
-  <div class="art-space">
-    <a href="inner-orbit.html" style="display:block; width:100%; height:100%;">
-      <img src="erato11.png" alt="Erato framed in gold above a white desk and pink chair">
-    </a>
-  </div>
-  <figcaption>Erato<small>Original artwork</small></figcaption>
-</figure>
-
-<figure class="artwork">
-  <div class="art-space">
-    <a href="salus.html" style="display:block; width:100%; height:100%;">
-      <img src="salus11.png" alt="Salus framed above a wooden console in a warm neutral interior">
-    </a>
-  </div>
-  <figcaption>Salus<small>Original artwork</small></figcaption>
-</figure>
-
-<figure class="artwork">
-  <div class="art-space">
-    <a href="convergence.html" style="display:block; width:100%; height:100%;">
-    <img src="Smartist_5E9B1EDC-81BD-461B-B100-FD2AD041420A.png" alt="Aurora framed above a wooden console against a soft pink wall">
-  </a></div><figcaption>Aurora<small>Original artwork</small></figcaption>
-</figure>
-
-<figure class="artwork">
-  <div class="art-space">
-    <a href="kaleidoscope.html" style="display:block; width:100%; height:100%;">
-      <img src="pastel5.png" alt="Juventas displayed in an interior setting">
-    </a>
-  </div>
-<figcaption>Juventas<small>Original artwork</small></figcaption>
-</figure>
-
-<figure class="artwork">
-  <div class="art-space">
-    <a href="gaia.html" style="display:block; width:100%; height:100%;">
-      <img src="terra2.png" alt="Gaia interior mockup 1">
-    </a>
-  </div>
-  <figcaption>Gaia<small>Original artwork</small></figcaption>
-</figure>
-
-<figure class="artwork">
-  <div class="art-space">
-    <a href="interplay.html" style="display:block; width:100%; height:100%;">
-      <img src="Smartist_7F877C50-DF14-4189-A895-154B41355CB9.png" alt="Nerio displayed in an interior setting">
-    </a>
-  </div><figcaption>Nerio<small>Original artwork</small></figcaption>
-</figure>
-
-<figure class="artwork">
-  <div class="art-space">
-    <a href="fortuna.html" style="display:block; width:100%; height:100%;">
-      <img src="fortuna3.png" alt="Fortuna interior mockup 3">
-    </a>
-  </div>
-  <figcaption>Fortuna<small>Original artwork</small></figcaption>
-</figure>
-
-<figure class="artwork">
-  <div class="art-space">
-    <a href="entanglement.html" style="display:block; width:100%; height:100%;">
-      <img src="Smartist_71452741-8415-4587-A4A5-D611D5EDDB4A.png" alt="Terra displayed in an interior setting">
-    </a>
-  </div>
-  <figcaption>Terra<small>Original artwork</small></figcaption>
-</figure>
-
-<figure class="artwork">
-  <div class="art-space">
-    <a href="selene.html" style="display:block; width:100%; height:100%;">
-      <img src="Selene3.png" alt="Selene displayed in an interior setting">
-    </a>
-  </div>
-  <figcaption>Selene<small>Original artwork</small></figcaption>
-</figure>
-      <figure class="artwork">
-        <div class="art-space">
-          <a href="calyce.html" style="display:block; width:100%; height:100%;">
-            <img src="calyce5.png" alt="Calyce above a console table">
-          </a>
-        </div>
-        <figcaption>Calyce<small>Original artwork</small></figcaption>
-      </figure>
-      <figure class="artwork">
-        <div class="art-space">
-          <a href="charis.html" style="display:block; width:100%; height:100%;">
-            <img src="charis7.png" alt="Charis artwork in a sunlit sitting area with a wooden chair">
-          </a>
-        </div>
-        <figcaption>Charis<small>Original artwork</small></figcaption>
-      </figure>
-      <figure class="artwork">
-        <div class="art-space">
-          <a href="eos.html" style="display:block; width:100%; height:100%;">
-            <img src="Eos7.png" alt="Eos artwork in an interior setting, view 1">
-          </a>
-        </div>
-        <figcaption>Eos<small>Original artwork</small></figcaption>
-      </figure>
-      <figure class="artwork">
-        <div class="art-space">
-          <a href="enodia.html" style="display:block; width:100%; height:100%;">
-            <img src="Enodia6.png" alt="Enodia artwork shown in an interior setting">
-          </a>
-        </div>
-        <figcaption>Enodia<small>Original artwork</small></figcaption>
-      </figure>
-      <figure class="artwork">
-        <div class="art-space">
-          <a href="galene.html" style="display:block; width:100%; height:100%;">
-            <img src="Galene6.png" alt="Galene artwork shown in an interior setting">
-          </a>
-        </div>
-        <figcaption>Galene<small>Original artwork</small></figcaption>
-      </figure>
-      <figure class="artwork">
-        <div class="art-space">
-          <a href="dia.html" style="display:block; width:100%; height:100%;">
-            <img src="Dia12.png" alt="Dia artwork shown in an interior setting" loading="lazy">
-          </a>
-        </div>
-        <figcaption>Dia<small>Original artwork</small></figcaption>
-      </figure>
-      <figure class="artwork">
-        <div class="art-space">
-          <a href="cyane.html" style="display:block; width:100%; height:100%;">
-            <img src="Cyane8.png" alt="Cyane artwork shown in an interior setting" loading="lazy">
-          </a>
-        </div>
-        <figcaption>Cyane<small>Original artwork</small></figcaption>
-      </figure>
-      <figure class="artwork">
-        <div class="art-space">
-          <a href="sabina.html" style="display:block; width:100%; height:100%;">
-            <img src="sabinab.png" alt="Sabina framed above an orange console beside a mint green lamp" loading="lazy">
-          </a>
-        </div>
-        <figcaption>Sabina<small>Original artwork</small></figcaption>
-      </figure>
-      <figure class="artwork">
-        <div class="art-space">
-          <a href="asteria.html" style="display:block; width:100%; height:100%;">
-            <img src="Asteria14.png" alt="Asteria artwork shown in an interior setting" loading="lazy">
-          </a>
-        </div>
-        <figcaption>Asteria<small>Original artwork</small></figcaption>
-      </figure>
-
-      <figure class="artwork">
-        <div class="art-space">
-          <a href="eudora.html" style="display:block; width:100%; height:100%;">
-            <img src="Eudora4.png" alt="Eudora artwork shown in an interior setting" loading="lazy">
-          </a>
-        </div>
-        <figcaption>Eudora<small>Original artwork</small></figcaption>
-      </figure>
-      <figure class="artwork">
-        <div class="art-space">
-          <a href="livia.html" style="display:block; width:100%; height:100%;">
-            <img src="livia17.png" alt="Livia artwork shown in an interior setting" loading="lazy">
-          </a>
-        </div>
-        <figcaption>Livia<small>Original artwork</small></figcaption>
-      </figure>
-      <figure class="artwork">
-        <div class="art-space">
-          <a href="hestia.html" style="display:block; width:100%; height:100%;">
-            <img src="hestia5.png" alt="Hestia artwork shown in an interior setting" loading="lazy">
-          </a>
-        </div>
-        <figcaption>Hestia<small>Original artwork</small></figcaption>
-      </figure>
-      <figure class="artwork">
-        <div class="art-space">
-          <a href="vesta.html" style="display:block; width:100%; height:100%;">
-            <img src="vesta2.png" alt="Vesta artwork shown in an interior setting" loading="lazy">
-          </a>
-        </div>
-        <figcaption>Vesta<small>Original artwork</small></figcaption>
-      </figure>
-      <figure class="artwork">
-        <div class="art-space">
-          <a href="nestia.html" style="display:block; width:100%; height:100%;">
-            <img src="Nestia5.png" alt="Nestia artwork shown in an interior setting" loading="lazy">
-          </a>
-        </div>
-        <figcaption>Nestia<small>Original artwork</small></figcaption>
-      </figure>
-      <figure class="artwork">
-        <div class="art-space">
-          <a href="pele.html" style="display:block; width:100%; height:100%;">
-            <img src="Pele7.png" alt="Pele artwork shown in an interior setting" loading="lazy">
-          </a>
-        </div>
-        <figcaption>Pele<small>Original artwork</small></figcaption>
-      </figure>
-      <figure class="artwork">
-        <div class="art-space">
-          <a href="mina.html" style="display:block; width:100%; height:100%;">
-            <img src="mina7.png" alt="Mina artwork shown in an interior setting" loading="lazy">
-          </a>
-        </div>
-        <figcaption>Mina<small>Original artwork</small></figcaption>
-      </figure>
-      <figure class="artwork">
-        <div class="art-space">
-          <a href="iris.html" style="display:block; width:100%; height:100%;">
-            <img src="iris4.png" alt="Iris artwork shown in an interior setting" loading="lazy">
-          </a>
-        </div>
-        <figcaption>Iris<small>Original artwork</small></figcaption>
-      </figure>
-      <figure class="artwork">
-        <div class="art-space">
-          <a href="eros.html" style="display:block; width:100%; height:100%;">
-            <img src="eros5.png" alt="Eros artwork shown in an interior setting" loading="lazy">
-          </a>
-        </div>
-        <figcaption>Eros<small>Original artwork</small></figcaption>
-      </figure>
     </div>
+
     </section>
 
    
@@ -574,14 +366,19 @@ margin: 45px auto 0;
     <p>© Helmamay Studios · Original Art &amp; Design</p>
   </footer>
   <script>
-    const lookbookLink = document.getElementById('lookbook');
-    function trackLookbookClick() {
-      gtag('event', 'lookbook_click', { link_url: lookbookLink.href });
-    }
-    lookbookLink.addEventListener('click', trackLookbookClick);
-    lookbookLink.addEventListener('auxclick', function (event) {
-      if (event.button === 1) trackLookbookClick();
-    });
+    const views = document.getElementById('views');
+    const gallery = document.querySelector('.gallery');
+    const pictures = [...gallery.querySelectorAll('img')].map(img => ({img,src:img.getAttribute('src'),alt:img.alt}));
+    const controls = [...views.querySelectorAll('button')];
+    controls.forEach((button, index) => button.addEventListener('click', () => {
+      gallery.classList.toggle('rooms', index === 1);
+      controls.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      pictures.forEach(({img,src,alt}) => {
+        img.src = index ? img.dataset.room : src;
+        img.alt = index ? img.dataset.roomAlt : alt;
+      });
+    }));
+    views.hidden = false;
   </script>
   <script src="social-links.js" defer></script>
 </body>
